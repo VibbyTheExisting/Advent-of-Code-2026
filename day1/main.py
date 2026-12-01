@@ -1,0 +1,2 @@
+print("Part 1:", (lambda a: int(a[0])*int(a[1])*int(a[2]))(sorted(set(ls:=open("day1/input.txt", "r").read().strip().split()), key=lambda x: ls.count(x), reverse=True)[:3]))
+print("Part 2:", (lambda a: int(a[0])*int(a[1])*int(a[2]))(sorted(set(ls:=open("day1/input.txt", "r").read().strip().split()), key=lambda x: ls.count(x), reverse=False)[:3]))

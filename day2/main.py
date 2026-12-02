@@ -1,0 +1,2 @@
+print("Part 1:", sum([d if (d:=(s.index(c) - s.index("r" if i == 0 else ls[i-1]))) > 0 else 6+d for i,c in enumerate(ls)])) if (ls:=open("day2/input.txt", "r").read().strip()) and (s:="roygbv") else None
+print("Part 2:", sum([d if ((d:=(s.index(char:=ls.pop(max(range(len(ls)), key=lambda i: d if (d:=(s.index(ls[i]) - s.index(new_order[-1]))) > 0 else 6+d))) - s.index(new_order[-1])) + bool(new_order.append(char))) > 0) else 6+d for _ in range(len(ls))])) if (ls:=list(ls)) and (new_order:=["r"]) else None

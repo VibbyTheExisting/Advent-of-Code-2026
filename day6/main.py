@@ -55,30 +55,26 @@ def part2():
     secant = get_shortest(path12[i], path34[i])
     for j in range(length):
       grid[j][i] = secant[j]
-  ac1, ac2 = (47,30), (29,59)
-  p1,p2,p2026 = None, None, None
+  ac1, ac2, ac3 = (47,30), (29,59), (56,35)
+  p1,p2,p3,p2026 = None, None, None, None
   for i in range(length):
     for j in range(length):
       if grid[i][j] == 1:
         p1 = (i,j)
       if grid[i][j] == 2:
         p2 = (i,j)
+      if grid[i][j] == 3:
+        p3 = (i,j)
       if grid[i][j] == 2026:
         p2026 = (i,j)
-  dx = ((ac2[0] - ac1[0]) / (p2[0] - p1[0]))
-  dy = ((ac2[1] - ac1[1]) / (p2[1] - p1[1]))
-  coords = [0,0]
-  if (p2026[0] - p1[0]) / (p2[0] - p1[0]) > 0:
-    coords[0] = ac1[0] + dx * (p2026[0] - p1[0])
-  else:
-    coords[0] = ac1[0] - dx * (p2026[0] - p1[0])
+  dr = ((ac2[0] - ac1[0]) / (p2[0] - p1[0]))
+  dc = ((ac2[1] - ac1[1]) / (p2[1] - p1[1]))
 
-  if (p2026[1] - p1[1]) / (p2[1] - p1[1]) > 0:
-    coords[1] = ac1[1] + dy * (p2026[1] - p1[1])
-  else:
-    coords[1] = ac1[1] - dy * (p2026[1] - p1[1])
+  for dx, dy in zip((dr,dc), (dc,dr)):
+    if ac1[0] + dx * (p3[0] - p1[0]) == ac3[0] and ac1[1] + dy * (p3[1] - p1[1]) == ac3[1]:
+      break
 
-  return tuple(map(int, coords))
+  return (int(ac1[0] + dx * (p2026[0] - p1[0])), int(ac1[1] + dy * (p2026[1] - p1[1])))
 
 print("Part 1:", part1())
 print("Part 2:", part2())

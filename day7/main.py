@@ -26,7 +26,7 @@ def get_coords(id):
     breakpoint()
   return coords[id]
 
-def part2matrix():
+def part2():
   order = {}
   for inst in p2inp:
     id = inst.split(" is ")[0]
@@ -84,8 +84,9 @@ def part2matrix():
       A[2*index+1][2*order[id1]+1] = -1/2
       A[2*index+1][2*order[id2]+1] = -1/2
 
-  x = np.linalg.pinv(A)@b
-  return (round(float(x[2*order["X"]]), 2), round(float(x[2*order["X"]+1]), 2))
+  # x = np.linalg.pinv(A)@b
+  x = A.T@np.linalg.inv(A@A.T)@b
+  return (int(float(x[2*order["X"]])), int(float(x[2*order["X"]+1])))
 
-print("Part 1:", get_coords("SHOVEL"))
-print("Part 2:", part2matrix())
+print("Part 1:", tuple(map(int, get_coords("SHOVEL"))))
+print("Part 2:", part2())

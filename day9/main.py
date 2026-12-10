@@ -34,8 +34,6 @@ def get_char(dir1, dir2):
       return "L"
     elif dir2 == (1,0):
       return "F"
-  print("BROKEN")
-  breakpoint()
 
 def get_surround(ls, i, j):
   forced = []
@@ -93,9 +91,6 @@ def p1():
         if len(options) != 1:
           continue
         inp[i][j] = get_char(options[0][0], options[0][1])
-        # print(i,j)
-        # printboard(inp)
-        # print()
         changed = True
 
   return get_time(inp)
@@ -186,7 +181,6 @@ def check(state, i, j):
 
 def p2():
   state = backtrack(inp)
-  # printboard(state)
   return get_time(state)
 
 print("Part 1:", p1())

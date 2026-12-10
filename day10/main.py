@@ -18,11 +18,10 @@ def nearest_S(grid, pos):
     seen.add(pos)
     if grid[pos] == "S":
       break
-    for n in (1,1j):
-      for m in (-1,1):
-        if grid[pos+n*m] == "#":
+    for i in range(4):
+        if grid[pos+(1j)**i] == "#":
           continue
-        queue.append((pos+n*m, steps+1))
+        queue.append((pos+(1j)**i, steps+1))
   return steps
 
 def p1():
@@ -64,15 +63,14 @@ def p2():
       if (t:=tuple(poses)) in seen:
         continue
       seen.add(t)
-      for n in (1,1j):
-        for m in (-1,1):
-          new_poses = poses.copy()
-          for index,p in enumerate(poses):
-            if grid[p+n*m] == "#":
-              continue
-            new_poses[index] += n*m
-          counter+=1
-          heappush(heap, (steps+1+get_dists(new_poses), steps+1, counter, new_poses))
+      for i in range(4):
+        new_poses = poses.copy()
+        for index,p in enumerate(poses):
+          if grid[p+(1j)**i] == "#":
+            continue
+          new_poses[index] += (1j)**i
+        counter+=1
+        heappush(heap, (steps+1+get_dists(new_poses), steps+1, counter, new_poses))
 
     res *= steps
   return res

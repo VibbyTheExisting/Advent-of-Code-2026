@@ -3,25 +3,7 @@ import sys
 sys.setrecursionlimit(140**2)
 
 inp = [list(x) for x in open("day9/input.txt", "r").read().strip().split("\n")]
-# inp = [list(x) for x in """...#..
-# ......
-# F...F.
-# L..7..
-# ......
-# ...#..""".split("\n")]
-# inp = [list(x) for x in """..........
-# .|.F..|...
-# ..|....-..
-# ...L.F-..J
-# L...#...-.
-# .....-...|
-# ..7#L..|..
-# |.........
-# ..||..-.-.
-# ..........""".split("\n")]
 rows, cols = len(inp), len(inp[0])
-
-# (vert,horiz)
 
 def get_char(dir1, dir2):
   if dir1 == (-1,0):
@@ -209,5 +191,3 @@ def p2():
 
 print("Part 1:", p1())
 print("Part 2:", p2())
-
-# < 8793575679
